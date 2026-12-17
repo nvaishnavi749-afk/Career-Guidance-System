@@ -54,3 +54,14 @@ How to Run the Project
 4. Open the HTML file in a web browser.
 
 The application runs directly in the browser without requiring backend or database configuration.
+
+## Screenshots
+
+### Screenshot 1
+![CareerPath AI - Screenshot 1](Screenshot%202026-12-17%20170115.png)
+
+### Screenshot 2
+![CareerPath AI - Screenshot 2](Screenshot%202026-12-17%20170245.png)
+
+### Screenshot 3
+![CareerPath AI - Screenshot 3](Screenshot%202026-12-17%20170313.png)
