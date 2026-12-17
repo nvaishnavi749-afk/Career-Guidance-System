@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerPath AI — Engineering Career Guidance</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f5f4f0; --bg2:#eeecea; --surface:#ffffff; --surface2:#f9f8f6;
+  --border:#e2dfd9; --border2:#ccc9c2;
+  --ink:#1a1916; --ink2:#3d3b36; --muted:#7a776e; --faint:#b0ada5;
+  --blue:#2563eb; --blue-light:#eff4ff; --blue-mid:#dbeafe;
+  --teal:#0d9488; --teal-light:#f0fdfa;
+  --amber:#d97706; --amber-light:#fffbeb;
+  --rose:#e11d48; --rose-light:#fff1f2;
+  --green:#16a34a; --green-light:#f0fdf4;
+  --violet:#7c3aed; --violet-light:#f5f3ff;
+  --grad-main:linear-gradient(135deg,#2563eb 0%,#0d9488 100%);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.07),0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.09),0 4px 12px rgba(0,0,0,0.05);
+  --r:14px; --r-lg:20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,#c9c7c0 1px,transparent 1px);background-size:28px 28px;opacity:0.35;pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(245,244,240,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:34px;height:34px;border-radius:9px;background:var(--grad-main);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.1rem;color:#fff;font-weight:700;}
+.nav-name{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-0.02em;}
+.nav-name span{color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-pill{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-light);border:1px solid rgba(13,148,136,0.2);padding:5px 12px;border-radius:50px;}
+.nav-pill-back{font-size:0.82rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:50px;cursor:pointer;transition:all 0.2s;display:none;}
+.nav-pill-back:hover{border-color:var(--blue);color:var(--blue);}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);background:var(--blue-light);border:1px solid var(--blue-mid);padding:6px 16px;border-radius:50px;margin-bottom:28px;animation:fadeUp 0.7s ease both;}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.6rem,5.5vw,5rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em;color:var(--ink);margin-bottom:20px;animation:fadeUp 0.7s 0.08s ease both;}
+.hero h1 em{font-style:italic;color:var(--blue);font-weight:300;}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:40px;animation:fadeUp 0.7s 0.15s ease both;}
+.hero-actions{display:flex;gap:12px;animation:fadeUp 0.7s 0.22s ease both;}
+.btn-cta{display:inline-flex;align-items:center;gap:9px;background:var(--grad-main);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:600;padding:13px 28px;border-radius:50px;border:none;cursor:pointer;transition:all 0.3s;box-shadow:0 4px 20px rgba(37,99,235,0.3);text-decoration:none;}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,99,235,0.4);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink2);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:600;padding:13px 24px;border-radius:50px;border:1.5px solid var(--border2);cursor:pointer;transition:all 0.25s;text-decoration:none;}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+.hero-features{display:flex;gap:16px;margin-top:60px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.7s 0.3s ease both;}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;display:flex;align-items:flex-start;gap:12px;box-shadow:var(--shadow-sm);max-width:200px;text-align:left;transition:all 0.25s;}
+.feat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.feat-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.feat-title{font-size:0.82rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.feat-desc{font-size:0.74rem;color:var(--muted);line-height:1.5;}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--faint);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;animation:bounce 2s ease infinite;cursor:pointer;}
+
+/* FORM SECTION */
+#form-section{position:relative;z-index:1;padding:72px 24px 100px;max-width:880px;margin:0 auto;}
+.section-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.section-title{font-family:'Fraunces',serif;font-size:clamp(1.7rem,3vw,2.6rem);font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px;}
+.section-sub{color:var(--muted);font-size:0.97rem;margin-bottom:44px;}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:44px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad-main);}
+.steps{display:flex;align-items:center;margin-bottom:40px;gap:0;overflow-x:auto;padding-bottom:2px;}
+.step{display:flex;align-items:center;gap:10px;white-space:nowrap;}
+.step-num{width:30px;height:30px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:var(--faint);transition:all 0.3s;flex-shrink:0;}
+.step.active .step-num{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--blue-mid);}
+.step.done .step-num{background:var(--teal);border-color:var(--teal);color:#fff;}
+.step-label{font-size:0.78rem;font-weight:600;color:var(--faint);}
+.step.active .step-label{color:var(--ink2);}
+.step.done .step-label{color:var(--teal);}
+.step-line{flex:1;height:2px;background:var(--border);min-width:20px;max-width:60px;margin:0 10px;border-radius:2px;transition:background 0.4s;}
+.step-line.done{background:var(--teal);}
+.form-page{display:none;}
+.form-page.active{display:block;animation:fadeUp 0.35s ease both;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-grid.full{grid-template-columns:1fr;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field.span2{grid-column:span 2;}
+label{font-size:0.8rem;font-weight:600;color:var(--ink2);letter-spacing:0.01em;}
+label .req{color:var(--rose);margin-left:3px;}
+label .hint{font-weight:400;color:var(--faint);margin-left:6px;font-size:0.75rem;}
+input,select,textarea{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;padding:11px 14px;outline:none;transition:all 0.2s;width:100%;-webkit-appearance:none;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath fill='%237a776e' d='M5 7L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer;}
+select option{background:#fff;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px var(--blue-mid);}
+textarea{resize:none;min-height:84px;}
+.cgpa-wrap{display:flex;align-items:center;gap:14px;margin-top:2px;}
+.cgpa-slider{flex:1;-webkit-appearance:none;height:5px;border-radius:3px;background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--val,70%),var(--border) var(--val,70%));border:none;padding:0;cursor:pointer;}
+.cgpa-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 1px 6px rgba(37,99,235,0.35);cursor:pointer;transition:transform 0.2s;}
+.cgpa-slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
+.cgpa-badge{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--blue);background:var(--blue-light);border:1.5px solid var(--blue-mid);border-radius:9px;padding:5px 12px;min-width:58px;text-align:center;}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin-top:4px;}
+.chip{display:flex;align-items:center;gap:9px;background:var(--surface2);border:1.5px solid var(--border);border-radius:9px;padding:9px 13px;cursor:pointer;transition:all 0.18s;font-size:0.83rem;font-weight:500;color:var(--ink2);user-select:none;}
+.chip:hover{border-color:var(--blue);background:var(--blue-light);}
+.chip.selected{border-color:var(--blue);background:var(--blue-light);color:var(--blue);}
+.chip input[type=checkbox]{display:none;}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0;transition:all 0.2s;}
+.chip.selected .chip-dot{background:var(--blue);}
+.alert{background:var(--rose-light);border:1px solid rgba(225,29,72,0.2);border-radius:9px;padding:10px 14px;font-size:0.83rem;color:var(--rose);margin-top:14px;display:none;}
+.alert.show{display:block;}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;}
+.btn-back{background:transparent;border:1.5px solid var(--border2);color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:600;padding:10px 22px;border-radius:50px;cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{border-color:var(--ink2);color:var(--ink2);}
+.btn-next{display:inline-flex;align-items:center;gap:8px;background:var(--grad-main);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:600;padding:11px 26px;border-radius:50px;border:none;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 16px rgba(37,99,235,0.25);}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(37,99,235,0.35);}
+.btn-analyze{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--grad-main);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;padding:16px;border-radius:12px;border:none;cursor:pointer;transition:all 0.3s;box-shadow:0 4px 20px rgba(37,99,235,0.3);margin-top:32px;}
+.btn-analyze:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,99,235,0.4);}
+
+/* LOADING */
+#loading{display:none;position:fixed;inset:0;z-index:200;background:rgba(245,244,240,0.95);backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+#loading.on{display:flex;}
+.loader-ring{width:52px;height:52px;border:3px solid var(--border);border-top-color:var(--blue);border-right-color:var(--teal);border-radius:50%;animation:spin 0.9s linear infinite;}
+.loader-msg{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:var(--ink2);}
+.loader-substeps{display:flex;flex-direction:column;gap:7px;margin-top:4px;}
+.lsub{font-size:0.8rem;color:var(--faint);display:flex;align-items:center;gap:8px;transition:all 0.4s;}
+.lsub.on{color:var(--teal);font-weight:600;}
+.lsub::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* RESULTS */
+#results{display:none;position:relative;z-index:1;padding:72px 24px 100px;max-width:1020px;margin:0 auto;}
+#results.on{display:block;animation:fadeUp 0.5s ease both;}
+.job-hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:40px;margin-bottom:24px;box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
+.job-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad-main);}
+.job-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:linear-gradient(135deg,#eff4ff,#f0fdfa);border-radius:50%;opacity:0.6;}
+.match-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid rgba(22,163,74,0.2);color:var(--green);font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:5px 12px;border-radius:50px;margin-bottom:16px;}
+.job-role-title{font-family:'Fraunces',serif;font-size:clamp(1.7rem,3vw,2.8rem);font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin-bottom:10px;}
+.job-role-title span{color:var(--blue);font-style:italic;font-weight:300;}
+.job-summary{color:var(--muted);font-size:0.97rem;line-height:1.75;max-width:640px;margin-bottom:28px;}
+.job-pills{display:flex;flex-wrap:wrap;gap:10px;}
+.jpill{display:flex;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border);border-radius:50px;padding:6px 14px;font-size:0.8rem;font-weight:500;color:var(--ink2);}
+.jpill .dot{width:7px;height:7px;border-radius:50%;}
+.reasons-box{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--r);padding:20px 22px;margin-bottom:24px;}
+.reasons-title{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.reason-row{font-size:0.85rem;color:var(--ink2);line-height:1.6;display:flex;align-items:flex-start;gap:9px;margin-bottom:5px;}
+.reason-row::before{content:'→';color:var(--blue);font-weight:700;flex-shrink:0;}
+.r-grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.r-grid1{margin-bottom:20px;}
+.r-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm);}
+.r-card-head{display:flex;align-items:center;gap:10px;font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:18px;font-family:'Fraunces',serif;letter-spacing:-0.01em;}
+.r-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.score-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0;}
+.score-ring{position:relative;width:120px;height:120px;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-num{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:700;color:var(--blue);line-height:1;}
+.score-of{font-size:0.68rem;color:var(--faint);font-weight:500;}
+.score-msg{font-size:0.82rem;color:var(--muted);text-align:center;line-height:1.55;max-width:190px;}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.req-list li{display:flex;align-items:flex-start;gap:10px;font-size:0.87rem;color:var(--ink2);line-height:1.55;}
+.req-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:5px;}
+.roadmap{display:flex;flex-direction:column;gap:0;}
+.rm-step{display:flex;gap:14px;position:relative;}
+.rm-step:not(:last-child)::before{content:'';position:absolute;left:14px;top:26px;bottom:-6px;width:2px;background:var(--border);}
+.rm-num{width:28px;height:28px;border-radius:50%;background:var(--blue-light);border:1.5px solid var(--blue-mid);color:var(--blue);font-size:0.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:14px;}
+.rm-body{padding-top:3px;}
+.rm-title{font-size:0.87rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.rm-desc{font-size:0.78rem;color:var(--muted);}
+.skill-bars{display:flex;flex-direction:column;gap:12px;}
+.sb-item{display:flex;flex-direction:column;gap:5px;}
+.sb-row{display:flex;justify-content:space-between;font-size:0.8rem;}
+.sb-row span:first-child{font-weight:600;color:var(--ink2);}
+.sb-row span:last-child{color:var(--muted);}
+.sb-track{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden;}
+.sb-fill{height:100%;border-radius:4px;transition:width 1.1s cubic-bezier(.16,1,.3,1);}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cert-card{display:flex;align-items:flex-start;gap:12px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 15px;transition:all 0.2s;text-decoration:none;position:relative;overflow:hidden;}
+.cert-card:hover{border-color:var(--amber);background:var(--amber-light);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.cert-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--grad-main);}
+.cert-logo{width:36px;height:36px;border-radius:9px;background:var(--amber-light);border:1px solid rgba(217,119,6,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cert-info{flex:1;min-width:0;}
+.cert-name{font-size:0.83rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:3px;}
+.cert-platform{font-size:0.73rem;color:var(--muted);margin-bottom:5px;}
+.cert-tag{display:inline-block;font-size:0.65rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--amber);background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.25);padding:2px 7px;border-radius:4px;}
+.cert-arrow{color:var(--faint);font-size:1.1rem;flex-shrink:0;margin-top:2px;transition:transform 0.2s;}
+.cert-card:hover .cert-arrow{transform:translateX(3px);color:var(--amber);}
+.tut-list{display:flex;flex-direction:column;gap:10px;}
+.tut-item{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 14px;transition:all 0.2s;text-decoration:none;}
+.tut-item:hover{border-color:var(--blue);background:var(--blue-light);transform:translateX(4px);}
+.tut-icon-box{width:36px;height:36px;border-radius:9px;background:var(--rose-light);border:1px solid rgba(225,29,72,0.15);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.tut-info{flex:1;min-width:0;}
+.tut-name{font-size:0.85rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tut-plat{font-size:0.73rem;color:var(--muted);}
+.tut-yt{font-size:0.68rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--rose);background:var(--rose-light);border:1px solid rgba(225,29,72,0.2);padding:3px 8px;border-radius:4px;flex-shrink:0;}
+.vac-list{display:flex;flex-direction:column;gap:10px;}
+.vac-item{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r);padding:13px 16px;transition:all 0.2s;text-decoration:none;}
+.vac-item:hover{border-color:var(--teal);background:var(--teal-light);transform:translateX(4px);}
+.vac-l{flex:1;}
+.vac-co{font-size:0.87rem;font-weight:700;color:var(--ink);}
+.vac-ro{font-size:0.77rem;color:var(--muted);margin-top:2px;}
+.vac-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.vac-sal{font-size:0.83rem;font-weight:700;color:var(--teal);}
+.vac-ty{font-size:0.7rem;color:var(--faint);}
+.btn-restart{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--muted);border:1.5px solid var(--border2);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:600;padding:10px 22px;border-radius:50px;cursor:pointer;transition:all 0.25s;margin-top:40px;}
+.btn-restart:hover{border-color:var(--rose);color:var(--rose);}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);}
+.footer-brand{display:flex;align-items:center;gap:9px;}
+.footer-logo-mark{width:26px;height:26px;border-radius:7px;background:var(--grad-main);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:0.9rem;font-weight:700;color:#fff;}
+.footer-name{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:700;color:var(--ink2);}
+.footer-right{font-size:0.75rem;color:var(--faint);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+@media(max-width:680px){
+  nav{padding:12px 20px;}
+  .form-card{padding:24px 18px;}
+  .form-grid{grid-template-columns:1fr;}
+  .field.span2{grid-column:span 1;}
+  .r-grid2{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column;align-items:center;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo-mark">C</div>
+    <div class="nav-name">CareerPath <span>AI</span></div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-pill-back" id="btn-back-top" onclick="restart()">← New Assessment</button>
+    <div class="nav-pill">Expert System v2.0</div>
+  </div>
+</nav>
+
+<!-- LOADING OVERLAY -->
+<div id="loading">
+  <div class="loader-ring"></div>
+  <div class="loader-msg">Analyzing your profile…</div>
+  <div class="loader-substeps">
+    <div class="lsub" id="ls1">Running IF–THEN career rules</div>
+    <div class="lsub" id="ls2">Mapping skills to career profile</div>
+    <div class="lsub" id="ls3">Selecting certifications & courses</div>
+    <div class="lsub" id="ls4">Generating your personalized roadmap</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-eyebrow">AI-Powered Career Guidance for Engineers</div>
+  <h1>Find your <em>perfect</em><br>engineering career</h1>
+  <p class="hero-sub">Answer a few questions. Our expert system applies intelligent IF–THEN rules to match your CGPA, skills, and goals to the best career — with certifications, video classes, and real job openings.</p>
+  <div class="hero-actions">
+    <a href="#form-section" class="btn-cta">
+      Start Free Assessment
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#form-section" class="btn-outline">See how it works</a>
+  </div>
+  <div class="hero-features">
+    <div class="feat-card"><div class="feat-icon" style="background:var(--blue-light)">🧠</div><div><div class="feat-title">IF–THEN Rules</div><div class="feat-desc">50+ expert rules analyze your profile instantly</div></div></div>
+    <div class="feat-card"><div class="feat-icon" style="background:var(--teal-light)">🏛️</div><div><div class="feat-title">Platform Certs</div><div class="feat-desc">Infosys, TCS iON, Google, Meta & more</div></div></div>
+    <div class="feat-card"><div class="feat-icon" style="background:var(--amber-light)">📺</div><div><div class="feat-title">Video Classes</div><div class="feat-desc">Direct YouTube & course video links</div></div></div>
+    <div class="feat-card"><div class="feat-icon" style="background:var(--green-light)">💼</div><div><div class="feat-title">Live Vacancies</div><div class="feat-desc">Real company openings & salary data</div></div></div>
+  </div>
+  <a href="#form-section" class="scroll-cue">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll to begin
+  </a>
+</section>
+
+<!-- FORM SECTION -->
+<section id="form-section">
+  <div class="section-eyebrow">Step-by-Step Assessment</div>
+  <h2 class="section-title">Tell us about yourself</h2>
+  <p class="section-sub">Three quick sections — our built-in expert rule engine does the rest.</p>
+  <div class="form-card">
+    <div class="steps">
+      <div class="step active" id="st1"><div class="step-num">1</div><div class="step-label">Personal Info</div></div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step" id="st2"><div class="step-num">2</div><div class="step-label">Skills & CGPA</div></div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step" id="st3"><div class="step-num">3</div><div class="step-label">Career Goals</div></div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="form-page active" id="pg1">
+      <div class="form-grid">
+        <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" id="f-name" placeholder="e.g. Arjun Mehta"></div>
+        <div class="field"><label>Email Address <span class="hint">(optional)</span></label><input type="email" id="f-email" placeholder="you@example.com"></div>
+        <div class="field"><label>Degree <span class="req">*</span></label>
+          <select id="f-degree">
+            <option value="">Select degree</option>
+            <option>B.Tech</option><option>B.E.</option><option>M.Tech</option>
+            <option>M.E.</option><option>MCA</option><option>BCA</option><option>B.Sc (CS/IT)</option>
+          </select>
+        </div>
+        <div class="field"><label>Year of Study <span class="req">*</span></label>
+          <select id="f-year">
+            <option value="">Select year</option>
+            <option>1st Year</option><option>2nd Year</option><option>3rd Year</option>
+            <option>4th Year / Final</option><option>Recently Graduated</option>
+          </select>
+        </div>
+        <div class="field span2"><label>Department / Specialization <span class="req">*</span></label>
+          <select id="f-dept">
+            <option value="">Select department</option>
+            <option>Computer Science Engineering (CSE)</option>
+            <option>Information Technology (IT)</option>
+            <option>Electronics & Communication (ECE)</option>
+            <option>Electrical Engineering (EEE)</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+            <option>Chemical Engineering</option>
+            <option>Biomedical Engineering</option>
+            <option>Data Science & AI</option>
+            <option>Cybersecurity</option>
+          </select>
+        </div>
+      </div>
+      <div class="alert" id="a1">Please fill in all required fields before continuing.</div>
+      <div class="form-nav">
+        <div></div>
+        <button class="btn-next" onclick="goNext(1)">Next: Skills & CGPA <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="form-page" id="pg2">
+      <div class="form-grid full">
+        <div class="field">
+          <label>CGPA (out of 10) <span class="req">*</span></label>
+          <div class="cgpa-wrap">
+            <input type="range" id="f-cgpa" class="cgpa-slider" min="1" max="10" step="0.1" value="7" oninput="updateCgpa(this)">
+            <div class="cgpa-badge" id="cgpa-val">7.0</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Programming Languages Known</label>
+          <div class="chip-grid" id="lang-grid">
+            <div class="chip" onclick="toggleChip(this,'Python')"><input type="checkbox"><div class="chip-dot"></div>Python</div>
+            <div class="chip" onclick="toggleChip(this,'Java')"><input type="checkbox"><div class="chip-dot"></div>Java</div>
+            <div class="chip" onclick="toggleChip(this,'C/C++')"><input type="checkbox"><div class="chip-dot"></div>C / C++</div>
+            <div class="chip" onclick="toggleChip(this,'JavaScript')"><input type="checkbox"><div class="chip-dot"></div>JavaScript</div>
+            <div class="chip" onclick="toggleChip(this,'SQL')"><input type="checkbox"><div class="chip-dot"></div>SQL</div>
+            <div class="chip" onclick="toggleChip(this,'R')"><input type="checkbox"><div class="chip-dot"></div>R</div>
+            <div class="chip" onclick="toggleChip(this,'Kotlin')"><input type="checkbox"><div class="chip-dot"></div>Kotlin</div>
+            <div class="chip" onclick="toggleChip(this,'MATLAB')"><input type="checkbox"><div class="chip-dot"></div>MATLAB</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Technical Domains <span class="hint">(select all that apply)</span></label>
+          <div class="chip-grid" id="domain-grid">
+            <div class="chip" onclick="toggleChip(this,'Web Dev')"><input type="checkbox"><div class="chip-dot"></div>Web Development</div>
+            <div class="chip" onclick="toggleChip(this,'Mobile Dev')"><input type="checkbox"><div class="chip-dot"></div>Mobile Apps</div>
+            <div class="chip" onclick="toggleChip(this,'AI/ML')"><input type="checkbox"><div class="chip-dot"></div>AI / ML</div>
+            <div class="chip" onclick="toggleChip(this,'Cloud')"><input type="checkbox"><div class="chip-dot"></div>Cloud Computing</div>
+            <div class="chip" onclick="toggleChip(this,'DevOps')"><input type="checkbox"><div class="chip-dot"></div>DevOps / CI-CD</div>
+            <div class="chip" onclick="toggleChip(this,'Cybersecurity')"><input type="checkbox"><div class="chip-dot"></div>Cybersecurity</div>
+            <div class="chip" onclick="toggleChip(this,'Embedded')"><input type="checkbox"><div class="chip-dot"></div>Embedded Systems</div>
+            <div class="chip" onclick="toggleChip(this,'Data Science')"><input type="checkbox"><div class="chip-dot"></div>Data Science</div>
+          </div>
+        </div>
+        <div class="field"><label>Coding Proficiency <span class="req">*</span></label>
+          <select id="f-coding">
+            <option value="">Select level</option>
+            <option value="none">No coding experience</option>
+            <option value="basic">Basic — knows syntax, simple programs</option>
+            <option value="intermediate">Intermediate — DSA, mini projects</option>
+            <option value="advanced">Advanced — competitive coding, open source</option>
+            <option value="expert">Expert — production-level systems</option>
+          </select>
+        </div>
+        <div class="field"><label>Projects / Internships Completed</label>
+          <select id="f-projects">
+            <option value="0">None yet</option>
+            <option value="1">1 project or internship</option>
+            <option value="2">2–3 projects / internships</option>
+            <option value="3">4+ projects / internships</option>
+          </select>
+        </div>
+      </div>
+      <div class="alert" id="a2">Please select your coding proficiency before continuing.</div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goBack(2)">← Back</button>
+        <button class="btn-next" onclick="goNext(2)">Next: Career Goals <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="form-page" id="pg3">
+      <div class="form-grid full">
+        <div class="field"><label>Preferred Job Type <span class="req">*</span></label>
+          <select id="f-jobtype">
+            <option value="">Select job type</option>
+            <option>Software Engineer / Developer</option>
+            <option>Data Scientist / Analyst</option>
+            <option>Machine Learning Engineer</option>
+            <option>Cloud / DevOps Engineer</option>
+            <option>Cybersecurity Analyst</option>
+            <option>Embedded / Hardware Engineer</option>
+            <option>Full Stack Developer</option>
+            <option>Mobile App Developer</option>
+            <option>Not Sure — Let AI Decide</option>
+          </select>
+        </div>
+        <div class="field"><label>Work Environment Preference</label>
+          <select id="f-work">
+            <option>No preference</option><option>Startup / Fast-paced</option>
+            <option>MNC / Corporate</option><option>Government / PSU</option>
+            <option>Remote First</option><option>Freelance / Consulting</option>
+          </select>
+        </div>
+        <div class="field"><label>Expected Salary (₹ LPA)</label>
+          <select id="f-salary">
+            <option>Any</option><option>3–6 LPA</option><option>6–12 LPA</option>
+            <option>12–20 LPA</option><option>20+ LPA</option>
+          </select>
+        </div>
+        <div class="field"><label>Time Available to Upskill</label>
+          <select id="f-time">
+            <option>1–2 hours/day</option><option>3–4 hours/day</option><option>Full-time learning</option>
+          </select>
+        </div>
+        <div class="field"><label>Anything specific to share? <span class="hint">(optional)</span></label>
+          <textarea id="f-notes" placeholder="E.g. I enjoy problem-solving, want to work abroad, love hardware..."></textarea>
+        </div>
+      </div>
+      <div class="alert" id="a3">Please select your preferred job type.</div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goBack(3)">← Back</button>
+        <div></div>
+      </div>
+      <button class="btn-analyze" onclick="analyze()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Analyze My Career Path
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div id="results-body"></div>
+  <div style="text-align:center">
+    <button class="btn-restart" onclick="restart()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 1 9 9"/><path d="M3 12V5l4 4"/></svg>
+      Start New Assessment
+    </button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo-mark">C</div>
+    <div class="footer-name">CareerPath AI</div>
+  </div>
+  <div class="footer-right">Engineering Career Guidance · IF–THEN Expert System · No Backend Required</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  CAREER DATABASE  (all data lives here — no server needed)
+// ══════════════════════════════════════════════════════════════
+const CAREERS = {
+  "Software Engineer":{
+    icon:"💻",salary:"₹8–25 LPA",growth:"High",type:"Technical",
+    summary:"Software Engineers design, develop, and maintain software systems. Highest demand across product companies, service firms, and startups — both in India and globally.",
+    requirements:["Data Structures & Algorithms (Arrays, Trees, Graphs, DP)","Proficiency in Java, Python, or C++","OS, DBMS, Computer Networks fundamentals","System Design (Low-level & High-level)","Git & GitHub version control","LeetCode / Codeforces problem solving"],
+    roadmap:[{title:"DSA Mastery",desc:"Arrays, Trees, Graphs, DP — 3 months"},{title:"Build 3+ Projects",desc:"Full-stack / backend projects on GitHub"},{title:"System Design",desc:"Low-level & High-level design patterns"},{title:"Mock Interviews",desc:"Pramp, Interviewing.io, peer practice"},{title:"Apply & Network",desc:"LinkedIn, campus drives, referrals"}],
+    certifications:[
+      {name:"Infosys Springboard — Programming Fundamentals",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"Oracle Java SE Programmer Certification",platform:"Oracle University",url:"https://education.oracle.com/java-se-17-programmer-i/pexam_1Z0-829",icon:"☕",tag:"Paid · Industry Cert"},
+      {name:"DSA Self Paced Course",platform:"GeeksForGeeks",url:"https://www.geeksforgeeks.org/courses/dsa-self-paced",icon:"🌿",tag:"Paid · Certificate"},
+      {name:"Problem Solving Certificate",platform:"HackerRank",url:"https://www.hackerrank.com/skills-verification",icon:"💚",tag:"Free · Certificate"},
+      {name:"Software Engineering Virtual Experience",platform:"Forage (JPMorgan)",url:"https://www.theforage.com/",icon:"🏦",tag:"Free · Certificate"}
+    ],
+    tutorials:[
+      {name:"DSA + Java Bootcamp — Kunal Kushwaha",platform:"YouTube · 12 hrs",url:"https://www.youtube.com/watch?v=rZ41y93P2Qo",icon:"📺"},
+      {name:"Striver's A-Z DSA Course (Playlist)",platform:"YouTube · TakeUForward",url:"https://www.youtube.com/playlist?list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz",icon:"📺"},
+      {name:"CS50x — Intro to Computer Science",platform:"YouTube · Harvard",url:"https://www.youtube.com/watch?v=8mAITcNt710",icon:"🎓"},
+      {name:"System Design for Beginners",platform:"YouTube · NeetCode",url:"https://www.youtube.com/watch?v=i53Gi_K3o7I",icon:"🔧"},
+      {name:"Git & GitHub Crash Course",platform:"YouTube · Traversy Media",url:"https://www.youtube.com/watch?v=SWYqp7iY_Tc",icon:"📺"}
+    ],
+    vacancies:[
+      {company:"Google India",role:"Software Engineer",salary:"₹15–40 LPA",type:"Off-campus",url:"https://careers.google.com"},
+      {company:"Microsoft India",role:"Software Development Engineer",salary:"₹20–45 LPA",type:"Off-campus",url:"https://careers.microsoft.com"},
+      {company:"Amazon",role:"SDE I / SDE II",salary:"₹18–35 LPA",type:"Pool Campus",url:"https://amazon.jobs"},
+      {company:"Infosys",role:"Systems Engineer Trainee",salary:"₹3.6–7 LPA",type:"Mass Recruitment",url:"https://www.infosys.com/careers"},
+      {company:"Wellfound (Startups)",role:"Backend / Full Stack Dev",salary:"₹8–20 LPA",type:"Direct Apply",url:"https://wellfound.com"}
+    ]
+  },
+  "Data Scientist":{
+    icon:"📊",salary:"₹8–30 LPA",growth:"Very High",type:"Analytical",
+    summary:"Data Scientists extract insights from complex datasets using statistics and ML. Critical across fintech, healthcare, e-commerce, and research — one of the most in-demand profiles of the decade.",
+    requirements:["Python — Pandas, NumPy, Matplotlib, Scikit-learn","Statistics & Probability fundamentals","ML algorithms — regression, classification, clustering","SQL for data extraction and manipulation","Data visualization — Tableau, Power BI, or Seaborn","Big Data basics — Spark / Hadoop for senior roles"],
+    roadmap:[{title:"Python + SQL",desc:"Master Pandas, NumPy and SQL queries"},{title:"Statistics & Probability",desc:"Khan Academy or StatQuest series"},{title:"ML Algorithms",desc:"Scikit-learn + Kaggle competitions"},{title:"End-to-End Projects",desc:"Real datasets from Kaggle / UCI"},{title:"Portfolio & Internship",desc:"GitHub + LinkedIn + job apply"}],
+    certifications:[
+      {name:"Infosys Springboard — Data Analysis & Visualization",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"IBM Data Science Professional Certificate",platform:"Coursera",url:"https://www.coursera.org/professional-certificates/ibm-data-science",icon:"🎓",tag:"Paid · Certificate"},
+      {name:"Google Data Analytics Certificate",platform:"Coursera · Google",url:"https://www.coursera.org/professional-certificates/google-data-analytics",icon:"🔵",tag:"Paid · Certificate"},
+      {name:"SQL (Basic to Advanced) Certificate",platform:"HackerRank",url:"https://www.hackerrank.com/skills-verification/sql_basic",icon:"💚",tag:"Free · Certificate"},
+      {name:"Microsoft Power BI Data Analyst",platform:"Microsoft Learn",url:"https://learn.microsoft.com/en-us/certifications/power-bi-data-analyst-associate/",icon:"🪟",tag:"Paid · Industry Cert"}
+    ],
+    tutorials:[
+      {name:"Python for Data Science — Full Course",platform:"YouTube · freeCodeCamp (4.5 hrs)",url:"https://www.youtube.com/watch?v=LHBE6Q9XlzI",icon:"📺"},
+      {name:"Machine Learning by Andrew Ng",platform:"YouTube · Stanford Lectures",url:"https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",icon:"🎓"},
+      {name:"Pandas & NumPy Crash Course",platform:"YouTube · Keith Galli",url:"https://www.youtube.com/watch?v=vmEHCJofslg",icon:"📺"},
+      {name:"Statistics for Data Science (Playlist)",platform:"YouTube · StatQuest",url:"https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",icon:"📺"},
+      {name:"Power BI Full Course 2024",platform:"YouTube · simplilearn (8 hrs)",url:"https://www.youtube.com/watch?v=NNSHu0rkew8",icon:"📺"}
+    ],
+    vacancies:[
+      {company:"Flipkart",role:"Data Scientist",salary:"₹12–22 LPA",type:"Off-campus",url:"https://flipkartcareers.com"},
+      {company:"Mu Sigma",role:"Decision Scientist",salary:"₹6–12 LPA",type:"Campus Hire",url:"https://musigma.com/careers"},
+      {company:"Tiger Analytics",role:"Data Analyst",salary:"₹8–16 LPA",type:"Off-campus",url:"https://tigeranalytics.com/careers"},
+      {company:"Accenture AI",role:"AI & Data Analyst",salary:"₹6–14 LPA",type:"Mass Hire",url:"https://accenture.com/in-en/careers"},
+      {company:"Upwork (Freelance)",role:"Data Consultant",salary:"Project",type:"Freelance",url:"https://upwork.com"}
+    ]
+  },
+  "ML Engineer":{
+    icon:"🤖",salary:"₹12–40 LPA",growth:"Exponential",type:"Technical + Research",
+    summary:"ML Engineers build and deploy machine learning models at scale. They bridge data science and software engineering — making AI products production-ready for millions of users.",
+    requirements:["Deep Python skills + TensorFlow or PyTorch","Linear Algebra, Calculus, and Statistics","ML fundamentals + Deep Learning architectures (CNN, RNN, Transformers)","MLOps: model deployment, monitoring, CI/CD for ML","Cloud ML services: AWS SageMaker / GCP Vertex AI","Research paper reading and implementation"],
+    roadmap:[{title:"Math for ML",desc:"Linear algebra, calculus, probability"},{title:"Deep Learning Foundations",desc:"CNNs, RNNs, Transformers via fast.ai"},{title:"Research Implementation",desc:"Replicate papers on arXiv"},{title:"MLOps Pipeline",desc:"MLflow, Docker, cloud deployment"},{title:"Open Source Contributions",desc:"Hugging Face, Kaggle Grandmaster"}],
+    certifications:[
+      {name:"Infosys Springboard — AI & Machine Learning",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"TCS iON — Machine Learning Certification",platform:"TCS iON",url:"https://ionilearningplatform.tcsion.com/",icon:"🔷",tag:"Paid · Certificate"},
+      {name:"Deep Learning Specialization",platform:"Coursera · deeplearning.ai",url:"https://www.coursera.org/specializations/deep-learning",icon:"🎓",tag:"Paid · Certificate"},
+      {name:"AWS Certified ML — Specialty",platform:"Amazon Web Services",url:"https://aws.amazon.com/certification/certified-machine-learning-specialty/",icon:"☁️",tag:"Paid · Industry Cert"},
+      {name:"TensorFlow Developer Certificate",platform:"Google",url:"https://www.tensorflow.org/certificate",icon:"🔵",tag:"Paid · Industry Cert"}
+    ],
+    tutorials:[
+      {name:"Neural Networks: Zero to Hero (Karpathy)",platform:"YouTube · Andrej Karpathy",url:"https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",icon:"📺"},
+      {name:"PyTorch Full Course for Beginners",platform:"YouTube · freeCodeCamp (25 hrs)",url:"https://www.youtube.com/watch?v=V_xro1bcAuA",icon:"🤖"},
+      {name:"Deep Learning Specialization (Full)",platform:"YouTube · DeepLearning.AI",url:"https://www.youtube.com/watch?v=CS4cs9xVecg",icon:"🎓"},
+      {name:"Hugging Face NLP Course",platform:"YouTube · Hugging Face",url:"https://www.youtube.com/playlist?list=PLo2EIpI_JMQvWfQndUesu0nPBAtZ9gP1o",icon:"🤗"},
+      {name:"MLOps Full Course 2024",platform:"YouTube · Krish Naik",url:"https://www.youtube.com/watch?v=pby2jm6UGSA",icon:"☁️"}
+    ],
+    vacancies:[
+      {company:"NVIDIA India",role:"ML Engineer / AI Researcher",salary:"₹20–50 LPA",type:"Off-campus",url:"https://nvidia.com/en-in/about-nvidia/careers"},
+      {company:"Zomato / Swiggy",role:"ML Scientist",salary:"₹15–30 LPA",type:"Off-campus",url:"https://wellfound.com"},
+      {company:"Samsung R&D India",role:"AI / ML Researcher",salary:"₹18–35 LPA",type:"Campus",url:"https://samsungcareers.com"},
+      {company:"Google DeepMind India",role:"Research Engineer",salary:"₹25–60 LPA",type:"Off-campus",url:"https://careers.google.com"},
+      {company:"OpenAI (Remote)",role:"ML Research Engineer",salary:"$120–200K",type:"Remote",url:"https://openai.com/careers"}
+    ]
+  },
+  "Cloud / DevOps Engineer":{
+    icon:"☁️",salary:"₹8–28 LPA",growth:"High",type:"Infrastructure",
+    summary:"Cloud and DevOps Engineers build and manage scalable infrastructure. They automate deployments, ensure reliability, and optimize costs on platforms like AWS, GCP, and Azure.",
+    requirements:["Linux fundamentals and shell scripting (Bash)","Docker and Kubernetes for containerization & orchestration","CI/CD pipelines — Jenkins, GitHub Actions, GitLab CI","Cloud platform certification — AWS / GCP / Azure","Infrastructure as Code — Terraform, Ansible","Monitoring & Observability — Prometheus, Grafana, ELK"],
+    roadmap:[{title:"Linux + Networking",desc:"Bash scripting, TCP/IP, DNS fundamentals"},{title:"Docker + Kubernetes",desc:"Containerize and orchestrate applications"},{title:"Cloud Certification",desc:"AWS/Azure/GCP Associate-level cert"},{title:"CI/CD + IaC",desc:"Build pipelines with Terraform & GitHub Actions"},{title:"Deploy Real Project",desc:"Microservices app end-to-end on cloud"}],
+    certifications:[
+      {name:"Infosys Springboard — Cloud Computing",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"AWS Certified Cloud Practitioner",platform:"Amazon Web Services",url:"https://aws.amazon.com/certification/certified-cloud-practitioner/",icon:"☁️",tag:"Paid · Industry Cert"},
+      {name:"Microsoft Azure Fundamentals (AZ-900)",platform:"Microsoft Learn",url:"https://learn.microsoft.com/en-us/certifications/azure-fundamentals/",icon:"🪟",tag:"Paid · Industry Cert"},
+      {name:"Google Associate Cloud Engineer",platform:"Google Cloud",url:"https://cloud.google.com/learn/certification/cloud-engineer",icon:"🔵",tag:"Paid · Industry Cert"},
+      {name:"Kubernetes & Cloud Native Associate",platform:"Linux Foundation",url:"https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",icon:"🐧",tag:"Paid · Industry Cert"}
+    ],
+    tutorials:[
+      {name:"AWS Cloud Practitioner Full Course",platform:"YouTube · freeCodeCamp (14 hrs)",url:"https://www.youtube.com/watch?v=SOTamWNgDKc",icon:"☁️"},
+      {name:"Docker Full Course for Beginners",platform:"YouTube · TechWorld with Nana",url:"https://www.youtube.com/watch?v=3c-iBn73dDE",icon:"📺"},
+      {name:"Kubernetes Full Course",platform:"YouTube · TechWorld with Nana (4 hrs)",url:"https://www.youtube.com/watch?v=X48VuDVv0do",icon:"📺"},
+      {name:"DevOps Bootcamp — Complete Course",platform:"YouTube · TechWorld with Nana",url:"https://www.youtube.com/watch?v=0yWAtQ6wYNM",icon:"📺"},
+      {name:"Terraform Full Course 2024",platform:"YouTube · freeCodeCamp",url:"https://www.youtube.com/watch?v=SLB_c_ayRMo",icon:"🐧"}
+    ],
+    vacancies:[
+      {company:"AWS India",role:"Cloud Solutions Architect",salary:"₹15–30 LPA",type:"Off-campus",url:"https://amazon.jobs"},
+      {company:"Capgemini / Accenture",role:"DevOps Engineer",salary:"₹7–18 LPA",type:"Mass Hire",url:"https://capgemini.com/in-en/careers"},
+      {company:"Razorpay / PhonePe",role:"Platform / SRE Engineer",salary:"₹15–28 LPA",type:"Off-campus",url:"https://razorpay.com/careers"},
+      {company:"TCS / HCL Cloud",role:"Cloud Engineer Trainee",salary:"₹3.5–8 LPA",type:"Campus Hire",url:"https://tcs.com/careers"},
+      {company:"Wellfound (Startups)",role:"DevOps / Infra Engineer",salary:"₹8–18 LPA",type:"Direct Apply",url:"https://wellfound.com"}
+    ]
+  },
+  "Cybersecurity Analyst":{
+    icon:"🔒",salary:"₹7–25 LPA",growth:"Very High",type:"Security",
+    summary:"Cybersecurity Analysts protect organizations from cyber threats. Rising digital attacks make this one of the most recession-proof fields — with strong government, defence, and global opportunities.",
+    requirements:["Networking fundamentals — TCP/IP, DNS, HTTP, Firewalls, VPNs","Ethical Hacking basics — CEH / OSCP methodology","SIEM tools — Splunk, IBM QRadar","OWASP Top 10 vulnerability knowledge","Python or Bash scripting for automation","CompTIA Security+ or CISSP certification"],
+    roadmap:[{title:"Networking + OS",desc:"TCP/IP, Linux, Windows security fundamentals"},{title:"Ethical Hacking",desc:"TryHackMe, HackTheBox labs"},{title:"Get Certified",desc:"CompTIA Security+ (entry level)"},{title:"Specialize",desc:"SOC Analyst, Pen Tester, or Cloud Security"},{title:"Bug Bounty",desc:"HackerOne / Bugcrowd programs"}],
+    certifications:[
+      {name:"Infosys Springboard — Cybersecurity Fundamentals",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"Google Cybersecurity Professional Certificate",platform:"Coursera · Google",url:"https://www.coursera.org/professional-certificates/google-cybersecurity",icon:"🔵",tag:"Paid · Certificate"},
+      {name:"CompTIA Security+ (SY0-701)",platform:"CompTIA",url:"https://www.comptia.org/certifications/security",icon:"🛡️",tag:"Paid · Industry Cert"},
+      {name:"Certified Ethical Hacker (CEH)",platform:"EC-Council",url:"https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",icon:"⚔️",tag:"Paid · Industry Cert"},
+      {name:"Cybersecurity Essentials",platform:"Cisco NetAcad (Free)",url:"https://www.netacad.com/courses/cybersecurity-essentials",icon:"🌐",tag:"Free · Certificate"}
+    ],
+    tutorials:[
+      {name:"Ethical Hacking Full Course",platform:"YouTube · freeCodeCamp (15 hrs)",url:"https://www.youtube.com/watch?v=3Kq1MIfTWCE",icon:"🔒"},
+      {name:"CompTIA Security+ Full Course",platform:"YouTube · Professor Messer",url:"https://www.youtube.com/watch?v=9Hd8QJmZykU",icon:"🎓"},
+      {name:"Networking Basics — NetworkChuck",platform:"YouTube · Playlist",url:"https://www.youtube.com/playlist?list=PLIhvC56v63IJVXv0GJcl9vO5Z6znCVb1P",icon:"📺"},
+      {name:"Web App Penetration Testing",platform:"YouTube · TCM Security",url:"https://www.youtube.com/watch?v=fNzpcB7ODxQ",icon:"📺"},
+      {name:"Linux for Ethical Hackers",platform:"YouTube · freeCodeCamp",url:"https://www.youtube.com/watch?v=lZAoFs75_cs",icon:"🐧"}
+    ],
+    vacancies:[
+      {company:"CERT-In / Govt of India",role:"Cybersecurity Analyst",salary:"₹6–15 LPA",type:"Government",url:"https://cert-in.org.in"},
+      {company:"PwC / Deloitte India",role:"Security Consultant",salary:"₹10–20 LPA",type:"Off-campus",url:"https://deloitte.com/in/en/careers"},
+      {company:"Quick Heal / K7",role:"Security Researcher",salary:"₹6–14 LPA",type:"Off-campus",url:"https://quickheal.com/careers"},
+      {company:"DRDO / ISRO",role:"Scientist / Tech Officer",salary:"₹7–16 LPA",type:"GATE / Written",url:"https://drdo.gov.in"},
+      {company:"HackerOne Bug Bounty",role:"Independent Sec Researcher",salary:"Project",type:"Freelance",url:"https://hackerone.com"}
+    ]
+  },
+  "Embedded Systems Engineer":{
+    icon:"🔧",salary:"₹5–18 LPA",growth:"Steady",type:"Hardware + Software",
+    summary:"Embedded Engineers work at the intersection of hardware and software — building firmware for IoT, automotive, robotics, and consumer electronics. Perfect for ECE/EEE graduates who love hardware.",
+    requirements:["C/C++ for microcontroller programming","Microcontrollers — ARM Cortex-M, Arduino, Raspberry Pi","RTOS concepts — FreeRTOS, Zephyr","Communication protocols — I2C, SPI, UART, CAN, Bluetooth","PCB design basics — KiCad or Eagle","Debugging tools — oscilloscope, logic analyzer"],
+    roadmap:[{title:"C Programming Mastery",desc:"Pointers, memory management, bit ops"},{title:"Microcontrollers",desc:"ARM Cortex-M, STM32 / ESP32 projects"},{title:"RTOS & Protocols",desc:"FreeRTOS task scheduling, I2C/SPI"},{title:"IoT End-to-End Project",desc:"Sensor → MCU → Cloud pipeline"},{title:"Industry Certifications",desc:"VLSI / ARM Cortex training"}],
+    certifications:[
+      {name:"Infosys Springboard — IoT & Embedded Systems",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"ARM Accredited Engineer — Cortex-M",platform:"ARM Education",url:"https://www.arm.com/resources/education/online-courses",icon:"🔧",tag:"Paid · Industry Cert"},
+      {name:"TCS iON — Internet of Things",platform:"TCS iON",url:"https://ionilearningplatform.tcsion.com/",icon:"🔷",tag:"Paid · Certificate"},
+      {name:"Embedded Systems NPTEL Certificate",platform:"NPTEL / IIT",url:"https://nptel.ac.in/courses/108105102",icon:"🎓",tag:"Free · Certificate"},
+      {name:"Cisco IoT Fundamentals",platform:"Cisco NetAcad",url:"https://www.netacad.com/courses/iot",icon:"🌐",tag:"Free · Certificate"}
+    ],
+    tutorials:[
+      {name:"Embedded C Programming (Fastbit Playlist)",platform:"YouTube · Fastbit Embedded",url:"https://www.youtube.com/playlist?list=PLEg2mgYz66IOcHRvvUDf9O1ZCGy58M1Bt",icon:"📺"},
+      {name:"Arduino Full Course for Beginners",platform:"YouTube · Paul McWhorter",url:"https://www.youtube.com/watch?v=09zfRaLEasY",icon:"📺"},
+      {name:"STM32 Microcontroller Series",platform:"YouTube · ControllersTech",url:"https://www.youtube.com/playlist?list=PLnMKNibPkDnFCosVVv98Us5NYiqnRaLea",icon:"📺"},
+      {name:"FreeRTOS Tutorial Series (DigiKey)",platform:"YouTube · Playlist",url:"https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz",icon:"🔧"},
+      {name:"IoT Full Course 2024 — simplilearn",platform:"YouTube · 6 hrs",url:"https://www.youtube.com/watch?v=h0gWfVCSGQQ",icon:"🎓"}
+    ],
+    vacancies:[
+      {company:"Bosch India R&D",role:"Embedded Software Engineer",salary:"₹8–20 LPA",type:"Off-campus",url:"https://bosch.in/careers"},
+      {company:"Texas Instruments",role:"IC Design / Firmware Eng",salary:"₹10–22 LPA",type:"Campus Hire",url:"https://ti.com/careers"},
+      {company:"Qualcomm India",role:"Embedded Systems Engineer",salary:"₹14–28 LPA",type:"Campus",url:"https://qualcomm.com/company/careers"},
+      {company:"ISRO / DRDO",role:"Scientist-B (Electronics)",salary:"₹7–14 LPA",type:"GATE/Written",url:"https://isro.gov.in/careers"},
+      {company:"Tata Elxsi",role:"Embedded SW Developer",salary:"₹6–14 LPA",type:"Off-campus",url:"https://tataelxsi.com/careers"}
+    ]
+  },
+  "Full Stack Developer":{
+    icon:"🌐",salary:"₹7–22 LPA",growth:"High",type:"Web Development",
+    summary:"Full Stack Developers build complete web applications — from pixel-perfect frontends to robust backends. Extremely high demand in startups, SaaS companies, and product-first organizations.",
+    requirements:["Frontend — HTML5, CSS3, JavaScript ES6+, React or Vue","Backend — Node.js (Express) or Python (Django/Flask)","Databases — SQL (PostgreSQL/MySQL) + NoSQL (MongoDB)","REST APIs and GraphQL design","Git version control + cloud deployment (Vercel, AWS, Render)","Testing, debugging, and performance optimization"],
+    roadmap:[{title:"HTML + CSS + JS",desc:"Responsive design, DOM manipulation, ES6+"},{title:"React.js",desc:"State management, hooks, React Router"},{title:"Backend + APIs",desc:"Node/Express or Django REST framework"},{title:"Databases + Auth",desc:"SQL, MongoDB, JWT, OAuth flows"},{title:"Deploy & Portfolio",desc:"5 live projects on Vercel / Render / AWS"}],
+    certifications:[
+      {name:"Infosys Springboard — Full Stack Development",platform:"Infosys Springboard",url:"https://infyspringboard.onwingspan.com/",icon:"🏛️",tag:"Free · Certificate"},
+      {name:"Meta Front-End Developer Certificate",platform:"Coursera · Meta",url:"https://www.coursera.org/professional-certificates/meta-front-end-developer",icon:"🎓",tag:"Paid · Certificate"},
+      {name:"Meta Back-End Developer Certificate",platform:"Coursera · Meta",url:"https://www.coursera.org/professional-certificates/meta-back-end-developer",icon:"🎓",tag:"Paid · Certificate"},
+      {name:"FreeCodeCamp — Responsive Web Design",platform:"freeCodeCamp",url:"https://www.freecodecamp.org/learn/2022/responsive-web-design/",icon:"💚",tag:"Free · Certificate"},
+      {name:"MongoDB Developer Certification",platform:"MongoDB University",url:"https://university.mongodb.com/certification",icon:"🍃",tag:"Free · Industry Cert"}
+    ],
+    tutorials:[
+      {name:"HTML CSS JS Full Course",platform:"YouTube · SuperSimpleDev (7 hrs)",url:"https://www.youtube.com/watch?v=G3e-cpL7ofc",icon:"🌐"},
+      {name:"React.js Full Course 2024",platform:"YouTube · Dave Gray (9 hrs)",url:"https://www.youtube.com/watch?v=RVFAyFWO4go",icon:"📺"},
+      {name:"Node.js + Express Full Course",platform:"YouTube · freeCodeCamp",url:"https://www.youtube.com/watch?v=Oe421EPjeBE",icon:"📺"},
+      {name:"MongoDB Full Course",platform:"YouTube · freeCodeCamp",url:"https://www.youtube.com/watch?v=ExcRbA7fy_A",icon:"📺"},
+      {name:"Full Stack MERN Project",platform:"YouTube · JavaScript Mastery",url:"https://www.youtube.com/watch?v=ngc9gnGgUdA",icon:"💻"}
+    ],
+    vacancies:[
+      {company:"Razorpay / Zepto",role:"Full Stack Engineer",salary:"₹12–25 LPA",type:"Off-campus",url:"https://razorpay.com/careers"},
+      {company:"Zoho Corporation",role:"Software Dev – Web",salary:"₹6–15 LPA",type:"Campus",url:"https://careers.zohocorp.com"},
+      {company:"Freshworks",role:"Software Engineer Fullstack",salary:"₹12–22 LPA",type:"Campus",url:"https://freshworks.com/company/careers"},
+      {company:"Wellfound (Startups)",role:"Full Stack / SWE",salary:"₹8–18 LPA",type:"Direct Apply",url:"https://wellfound.com"},
+      {company:"Toptal (Freelance)",role:"Full Stack Freelancer",salary:"$30–100/hr",type:"Freelance",url:"https://toptal.com"}
+    ]
+  }
+};
+
+// ══════════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════════
+let selectedLangs=[], selectedDomains=[], currentPage=1;
+
+// ══════════════════════════════════════════════════════════════
+//  UI HELPERS
+// ══════════════════════════════════════════════════════════════
+function updateCgpa(el){
+  const v=parseFloat(el.value).toFixed(1);
+  document.getElementById("cgpa-val").textContent=v;
+  const pct=((el.value-1)/9)*100;
+  el.style.setProperty("--val",pct+"%");
+}
+document.addEventListener("DOMContentLoaded",()=>updateCgpa(document.getElementById("f-cgpa")));
+
+function toggleChip(el,name){
+  el.classList.toggle("selected");
+  const isLang=!!el.closest("#lang-grid");
+  const arr=isLang?selectedLangs:selectedDomains;
+  if(el.classList.contains("selected"))arr.push(name);
+  else arr.splice(arr.indexOf(name),1);
+}
+
+function goNext(from){
+  if(from===1){
+    const ok=document.getElementById("f-name").value.trim()&&
+              document.getElementById("f-degree").value&&
+              document.getElementById("f-year").value&&
+              document.getElementById("f-dept").value;
+    if(!ok){document.getElementById("a1").classList.add("show");return;}
+    document.getElementById("a1").classList.remove("show");
+  }
+  if(from===2){
+    if(!document.getElementById("f-coding").value){document.getElementById("a2").classList.add("show");return;}
+    document.getElementById("a2").classList.remove("show");
+  }
+  setPage(from+1);
+}
+function goBack(from){setPage(from-1);}
+function setPage(n){
+  currentPage=n;
+  for(let i=1;i<=3;i++){
+    document.getElementById("pg"+i).classList.toggle("active",i===n);
+    const t=document.getElementById("st"+i);
+    t.classList.remove("active","done");
+    if(i<n)t.classList.add("done");
+    else if(i===n)t.classList.add("active");
+    if(i<3)document.getElementById("sl"+i).classList.toggle("done",n>i);
+  }
+  document.getElementById("form-section").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// ══════════════════════════════════════════════════════════════
+//  IF–THEN RULE ENGINE  (runs entirely in the browser)
+// ══════════════════════════════════════════════════════════════
+function applyRules(data){
+  const{cgpa,coding,dept,jobtype,langs,domains,projects}=data;
+  let role=null, reasons=[];
+
+  // RULE SET 1 — Explicit preference
+  if(jobtype&&jobtype!=="Not Sure — Let AI Decide"){
+    if(jobtype.includes("Machine Learning")){role="ML Engineer";reasons.push("You selected ML Engineer as your preferred job type");}
+    else if(jobtype.includes("Data")){role="Data Scientist";reasons.push("You selected Data Scientist as your preferred job type");}
+    else if(jobtype.includes("Full Stack")||jobtype.includes("Mobile")){role="Full Stack Developer";reasons.push("You selected Full Stack / Mobile Developer");}
+    else if(jobtype.includes("Cloud")||jobtype.includes("DevOps")){role="Cloud / DevOps Engineer";reasons.push("You selected Cloud / DevOps Engineer");}
+    else if(jobtype.includes("Cybersecurity")){role="Cybersecurity Analyst";reasons.push("You selected Cybersecurity Analyst");}
+    else if(jobtype.includes("Embedded")){role="Embedded Systems Engineer";reasons.push("You selected Embedded / Hardware Engineer");}
+    else if(jobtype.includes("Software")){role="Software Engineer";reasons.push("You selected Software Engineer / Developer");}
+  }
+
+  // RULE SET 2 — AI-based IF–THEN rules
+  if(!role){
+    if(cgpa>=8&&domains.includes("AI/ML")&&langs.includes("Python")){
+      role="ML Engineer";
+      reasons.push("IF CGPA ≥ 8 AND AI/ML domain selected AND Python known → ML Engineer");
+    }else if(cgpa>=7&&(domains.includes("Data Science")||langs.includes("R"))){
+      role="Data Scientist";
+      reasons.push("IF CGPA ≥ 7 AND Data Science domain OR R language known → Data Scientist");
+    }else if((dept.includes("ECE")||dept.includes("EEE")||dept.includes("Electrical"))&&domains.includes("Embedded")){
+      role="Embedded Systems Engineer";
+      reasons.push("IF ECE/EEE department AND Embedded domain → Embedded Systems Engineer");
+    }else if(domains.includes("Cloud")||domains.includes("DevOps")){
+      role="Cloud / DevOps Engineer";
+      reasons.push("IF Cloud or DevOps domain selected → Cloud / DevOps Engineer");
+    }else if(domains.includes("Cybersecurity")||dept.includes("Cybersecurity")){
+      role="Cybersecurity Analyst";
+      reasons.push("IF Cybersecurity domain or department → Security Analyst");
+    }else if(domains.includes("Web Dev")&&langs.includes("JavaScript")){
+      role="Full Stack Developer";
+      reasons.push("IF Web Dev domain AND JavaScript known → Full Stack Developer");
+    }else if(coding==="intermediate"||coding==="advanced"||coding==="expert"){
+      role="Software Engineer";
+      reasons.push("IF strong coding skills ("+coding+") AND technical background → Software Engineer");
+    }else{
+      role="Full Stack Developer";
+      reasons.push("Default recommendation: Full Stack Developer is the most accessible entry path");
+    }
+  }
+
+  // Additional context reasons
+  if(cgpa>=8)reasons.push("CGPA "+cgpa+" indicates strong academic performance — premium roles accessible");
+  if(langs.length>2)reasons.push("Knowing "+langs.length+" programming languages increases job match strength");
+  if(parseInt(projects)>1)reasons.push("Having "+projects+" projects demonstrates hands-on experience to employers");
+
+  // Score
+  let score=0;
+  if(cgpa>=9)score+=25;else if(cgpa>=8)score+=20;else if(cgpa>=7)score+=15;else if(cgpa>=6)score+=10;else score+=5;
+  const cm={expert:30,advanced:25,intermediate:18,basic:10,none:5};
+  score+=cm[coding]||5;
+  score+=Math.min(langs.length*4,20);
+  score+=Math.min(domains.length*3,15);
+  score+=Math.min(parseInt(projects||0)*5,10);
+  score=Math.min(score,98);
+
+  // Skill gaps
+  const skillGaps=[
+    {skill:"Programming",current:langs.length>2?85:langs.length>0?55:20},
+    {skill:"DSA / Algorithms",current:{expert:90,advanced:75,intermediate:55,basic:30,none:10}[coding]||10},
+    {skill:"Domain Knowledge",current:domains.length>3?85:domains.length>1?60:domains.length>0?35:15},
+    {skill:"Project Exp.",current:parseInt(projects)>2?85:parseInt(projects)>0?50:15},
+    {skill:"Academic Score",current:Math.round((cgpa/10)*100)}
+  ];
+
+  return{role,score,reasons,skillGaps,career:CAREERS[role]};
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ANALYZE — triggered on button click
+// ══════════════════════════════════════════════════════════════
+function analyze(){
+  if(!document.getElementById("f-jobtype").value){
+    document.getElementById("a3").classList.add("show");return;
+  }
+  document.getElementById("a3").classList.remove("show");
+
+  const data={
+    name:document.getElementById("f-name").value.trim(),
+    cgpa:parseFloat(document.getElementById("f-cgpa").value),
+    coding:document.getElementById("f-coding").value,
+    dept:document.getElementById("f-dept").value,
+    jobtype:document.getElementById("f-jobtype").value,
+    langs:[...selectedLangs],
+    domains:[...selectedDomains],
+    projects:document.getElementById("f-projects").value
+  };
+
+  // Show loading animation
+  const overlay=document.getElementById("loading");
+  overlay.classList.add("on");
+  const steps=["ls1","ls2","ls3","ls4"];
+  let si=0;
+  const iv=setInterval(()=>{
+    steps.forEach((s,i)=>document.getElementById(s).classList.toggle("on",i===si));
+    si++;
+    if(si>=steps.length){
+      clearInterval(iv);
+      // Run rule engine after animation
+      setTimeout(()=>{
+        const result=applyRules(data);
+        overlay.classList.remove("on");
+        renderResults(data,result);
+      },500);
+    }
+  },600);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER RESULTS
+// ══════════════════════════════════════════════════════════════
+function renderResults(user,data){
+  const{role,score,reasons,skillGaps,career:c}=data;
+  const firstName=user.name.split(" ")[0];
+
+  const reasonsHTML=reasons.map(r=>`<div class="reason-row">${r}</div>`).join("");
+  const reqHTML=c.requirements.map(r=>`<li>${r}</li>`).join("");
+  const rmHTML=c.roadmap.map((r,i)=>`
+    <div class="rm-step">
+      <div class="rm-num">${i+1}</div>
+      <div class="rm-body"><div class="rm-title">${r.title}</div><div class="rm-desc">${r.desc}</div></div>
+    </div>`).join("");
+  const gapHTML=skillGaps.map(g=>{
+    const col=g.current>=70?"#0d9488":g.current>=40?"#2563eb":"#e11d48";
+    return`<div class="sb-item">
+      <div class="sb-row"><span>${g.skill}</span><span>${g.current}%</span></div>
+      <div class="sb-track"><div class="sb-fill" style="width:${g.current}%;background:${col}"></div></div>
+    </div>`;
+  }).join("");
+  const certHTML=c.certifications.map(cert=>`
+    <a href="${cert.url}" target="_blank" class="cert-card">
+      <div class="cert-logo">${cert.icon}</div>
+      <div class="cert-info">
+        <div class="cert-name">${cert.name}</div>
+        <div class="cert-platform">${cert.platform}</div>
+        <div class="cert-tag">${cert.tag}</div>
+      </div>
+      <div class="cert-arrow">›</div>
+    </a>`).join("");
+  const tutHTML=c.tutorials.map(t=>`
+    <a href="${t.url}" target="_blank" class="tut-item">
+      <div class="tut-icon-box">${t.icon}</div>
+      <div class="tut-info"><div class="tut-name">${t.name}</div><div class="tut-plat">${t.platform}</div></div>
+      <span class="tut-yt">▶ Watch</span>
+    </a>`).join("");
+  const vacHTML=c.vacancies.map(v=>`
+    <a href="${v.url}" target="_blank" class="vac-item">
+      <div class="vac-l"><div class="vac-co">${v.company}</div><div class="vac-ro">${v.role} · ${v.type}</div></div>
+      <div class="vac-r"><div class="vac-sal">${v.salary}</div><div class="vac-ty">Apply →</div></div>
+    </a>`).join("");
+
+  // Score ring
+  const r=48,circ=2*Math.PI*r,dash=(score/100)*circ;
+  const ring=`<div class="score-ring">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="9"/>
+      <circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#g1)" stroke-width="9"
+        stroke-dasharray="${dash} ${circ}" stroke-linecap="round"/>
+      <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0d9488"/>
+      </linearGradient></defs>
+    </svg>
+    <div class="score-inner"><div class="score-num">${score}</div><div class="score-of">/ 100</div></div>
+  </div>`;
+
+  document.getElementById("results-body").innerHTML=`
+    <div style="margin-bottom:28px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="section-eyebrow">Your Results, ${firstName}</div>
+        <h2 class="section-title" style="margin-bottom:4px">Career Recommendation</h2>
+        <p style="color:var(--muted);font-size:.88rem">Powered by IF–THEN Expert Rule Engine · ${new Date().toLocaleDateString('en-IN',{dateStyle:'medium'})}</p>
+      </div>
+    </div>
+
+    <div class="job-hero">
+      <div class="match-badge">✦ Best Match Identified</div>
+      <div class="job-role-title">${c.icon} <span>${role}</span></div>
+      <p class="job-summary">${c.summary}</p>
+      <div class="job-pills">
+        <div class="jpill"><div class="dot" style="background:var(--teal)"></div>${c.salary}</div>
+        <div class="jpill"><div class="dot" style="background:var(--blue)"></div>${c.growth} Growth</div>
+        <div class="jpill"><div class="dot" style="background:var(--amber)"></div>${c.type}</div>
+        <div class="jpill"><div class="dot" style="background:var(--violet)"></div>CGPA: ${user.cgpa}</div>
+        <div class="jpill"><div class="dot" style="background:var(--green)"></div>${user.dept}</div>
+      </div>
+    </div>
+
+    <div class="reasons-box">
+      <div class="reasons-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+        Why this role? — IF–THEN Rules Applied
+      </div>
+      ${reasonsHTML}
+    </div>
+
+    <div class="r-grid2">
+      <div class="r-card">
+        <div class="r-card-head"><div class="r-icon" style="background:var(--blue-light)">🎯</div>Profile Match Score</div>
+        <div class="score-wrap">
+          ${ring}
+          <p class="score-msg">${score>=80?"Excellent match — you are well positioned.":score>=60?"Good match — a few skills to build.":"Growing match — follow the roadmap carefully."}</p>
+        </div>
+      </div>
+      <div class="r-card">
+        <div class="r-card-head"><div class="r-icon" style="background:var(--teal-light)">📋</div>Key Requirements</div>
+        <ul class="req-list">${reqHTML}</ul>
+      </div>
+    </div>
+
+    <div class="r-grid2">
+      <div class="r-card">
+        <div class="r-card-head"><div class="r-icon" style="background:var(--amber-light)">📈</div>Skill Gap Analysis</div>
+        <div class="skill-bars">${gapHTML}</div>
+      </div>
+      <div class="r-card">
+        <div class="r-card-head"><div class="r-icon" style="background:var(--violet-light)">🗺️</div>Learning Roadmap</div>
+        <div class="roadmap">${rmHTML}</div>
+      </div>
+    </div>
+
+    <div class="r-card r-grid1">
+      <div class="r-card-head"><div class="r-icon" style="background:var(--amber-light)">🏆</div>Recommended Certifications</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:16px;line-height:1.6">These certifications are specifically matched to your career goal. Completing them significantly improves your employability.</p>
+      <div class="cert-grid">${certHTML}</div>
+    </div>
+
+    <div class="r-card r-grid1">
+      <div class="r-card-head"><div class="r-icon" style="background:var(--rose-light)">📺</div>Video Classes — Click to Watch</div>
+      <div class="tut-list">${tutHTML}</div>
+    </div>
+
+    <div class="r-card r-grid1">
+      <div class="r-card-head"><div class="r-icon" style="background:var(--green-light)">💼</div>Job Vacancies & Opportunities</div>
+      <div class="vac-list">${vacHTML}</div>
+      <p style="font-size:.73rem;color:var(--faint);margin-top:12px">* Click any listing to open the company careers page. Salary ranges are approximate market data.</p>
+    </div>`;
+
+  document.getElementById("form-section").style.display="none";
+  document.getElementById("hero").style.display="none";
+  document.getElementById("btn-back-top").style.display="block";
+  document.getElementById("results").classList.add("on");
+  document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RESTART
+// ══════════════════════════════════════════════════════════════
+function restart(){
+  document.getElementById("form-section").style.display="";
+  document.getElementById("hero").style.display="";
+  document.getElementById("btn-back-top").style.display="none";
+  document.getElementById("results").classList.remove("on");
+  selectedLangs=[];selectedDomains=[];
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("selected"));
+  document.querySelectorAll("input[type=text],input[type=email],textarea").forEach(i=>i.value="");
+  document.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
+  document.getElementById("f-cgpa").value=7;
+  updateCgpa(document.getElementById("f-cgpa"));
+  setPage(1);
+  document.getElementById("hero").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
